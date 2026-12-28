@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { getPosts } from '$lib/utils/posts';
+    import { getPosts } from '#lib/utils/posts';
 
     const posts = getPosts();
 </script>

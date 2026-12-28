@@ -37,7 +37,7 @@
         aria-expanded={open}
         type="button"
     >
-        <span class="inline-block transition-all" class:rotate-180={open}
+        <span class="inline-block transition-all {open ? 'rotate-180' : ''}"
             >&gt;</span
         >
     </button>

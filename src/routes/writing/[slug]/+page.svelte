@@ -1,5 +1,5 @@
 <script lang="ts">
-    import CodeCopy from '$lib/components/code-copy.svelte';
+    import CodeCopy from '#lib/components/code-copy.svelte';
 
     let { data } = $props();
     const Content = $derived(data.content);

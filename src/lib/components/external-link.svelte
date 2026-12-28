@@ -17,8 +17,7 @@
     target="_blank"
     rel="noopener noreferrer"
     onclick={click}
-    class="underline decoration-muted hover:decoration-fg underline-offset-4 transition-colors {cls}"
-    class:animate-bounce={bounce}
+    class="underline decoration-muted hover:decoration-fg underline-offset-4 transition-colors {cls} {bounce ? 'animate-bounce' : ''}"
 >
     {@render children()}
 </a>

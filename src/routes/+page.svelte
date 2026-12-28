@@ -1,15 +1,15 @@
 <script lang="ts">
     import type { PageData } from './$types';
 
-    import CopyButton from "$lib/components/copy-button.svelte";
-    import ExternalLink from "$lib/components/external-link.svelte";
-    import Collapsible from "$lib/components/collapsible.svelte";
+    import CopyButton from "#lib/components/copy-button.svelte";
+    import ExternalLink from "#lib/components/external-link.svelte";
+    import Collapsible from "#lib/components/collapsible.svelte";
     import ArrowUpRightIcon from "phosphor-svelte/lib/ArrowUpRightIcon";
     import MailboxIcon from "phosphor-svelte/lib/MailboxIcon";
     import GithubLogoIcon from "phosphor-svelte/lib/GithubLogoIcon";
-    import Heatmap from "$lib/components/heatmap.svelte";
-    import Eyes from '$lib/components/eyes.svelte';
-    import { reveal } from '$lib/utils/reveal';
+    import Heatmap from "#lib/components/heatmap.svelte";
+    import Eyes from '#lib/components/eyes.svelte';
+    import { reveal } from '#lib/utils/reveal';
 
     let { data }: { data: PageData } = $props();
     const contributions = $derived(data.contributions);
@@ -18,24 +18,24 @@
         {
             desc: 'timetable and substitution manager for my school, plus an IoT door lock for classrooms. open source.',
             href: 'https://filc.petrik.hu',
-            source: 'https://github.com/filcdev/filc',
             name: 'filc',
+            source: 'https://github.com/filcdev/filc',
             tags: 'typescript · react · iot',
             year: '2024',
         },
         {
             desc: "allows you to write and run code in many languages in a browser and share it with your students. powered by piston.",
             href: 'https://codecast.vnce.eu',
-            source: 'https://github.com/nemvince/codecast',
             name: 'codecast',
+            source: 'https://github.com/nemvince/codecast',
             tags: 'typescript · piston · realtime',
             year: '2026',
         },
         {
             desc: 'a small mirror manager with statistics and auto-syncing, try at mirror.vnce.eu',
             href: 'https://mirror.vnce.eu',
-            source: 'https://github.com/nemvince/mirrord',
             name: 'mirrord',
+            source: 'https://github.com/nemvince/mirrord',
             tags: 'python · fastapi · sqlite',
             year: '2026',
         },
@@ -57,8 +57,8 @@
     const wins = [
         {
             detail: 'national competition in linux server administration, user management, and file systems.',
-            period: '2023 — 2025',
-            title: 'szeresd a pingvint — 1st, three times',
+            period: '2023 — 2026',
+            title: 'szeresd a pingvint — 1st, four times',
         },
         {
             detail: 'national competition configuring windows and linux servers and clients.',
@@ -110,7 +110,7 @@
     </section>
 
     <!-- projects -->
-    <section id="projects" class="py-16 border-t border-border/60" use:reveal>
+    <section id="projects" class="py-16 border-t border-border/60" {@attach reveal}>
         <h2 class="text-sm text-muted font-normal mb-8">things i've built</h2>
         <div class="flex flex-col gap-10">
             {#each projects as p (p.name)}
@@ -137,7 +137,7 @@
     <!-- experience + competitions -->
     <section
         class="py-16 border-t border-border/60 flex flex-col lg:flex-row lg:gap-6 gap-4"
-        use:reveal>
+        {@attach reveal}>
         <div class="flex-1 flex flex-col gap-2">
             <h2 class="text-sm text-muted font-normal mb-2">where i've worked</h2>
             {#each work as e, i (`w${i}`)}
@@ -165,7 +165,7 @@
     </section>
 
     <!-- about -->
-    <section class="py-16 border-t border-border/60" use:reveal>
+    <section class="py-16 border-t border-border/60" {@attach reveal}>
         <h2 class="text-sm text-muted font-normal mb-8">about</h2>
         <div class="flex flex-col md:flex-row gap-10">
             <p class="text-lg leading-relaxed flex-1">
@@ -202,7 +202,7 @@
     </section>
 
     <!-- github -->
-    <section class="py-16 border-t border-border/60" use:reveal>
+    <section class="py-16 border-t border-border/60" {@attach reveal}>
         <h2 class="text-sm text-muted font-normal mb-8">commits, publicly</h2>
         <ExternalLink href="https://github.com/nemvince" class="block">
             <Heatmap data={contributions} />
@@ -210,7 +210,7 @@
     </section>
 
     <!-- writing -->
-    <section class="py-16 border-t border-border/60" use:reveal>
+    <section class="py-16 border-t border-border/60" {@attach reveal}>
         <h2 class="text-sm text-muted font-normal mb-8">words i've written</h2>
         <p class="text-lg leading-relaxed">
             occasionally i write things down so i don't forget them —
@@ -226,7 +226,7 @@
     /* Intro: the eyes land first (they own their own entrance), then the first
        block of copy. Css rather than a svelte transition — those only play for
        client-created nodes, so they'd never fire on the first paint of the
-       ssr'd page. Sections below the fold reveal on scroll instead (use:reveal). */
+       ssr'd page. Sections below the fold reveal on scroll instead ({@attach reveal}). */
     .intro-fade {
         animation: content-in 450ms cubic-bezier(0.215, 0.61, 0.355, 1) 550ms both;
     }

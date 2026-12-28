@@ -1,4 +1,4 @@
-import { GITHUB_TOKEN, GITHUB_USER } from '$env/static/private'
+import { GITHUB_TOKEN, GITHUB_USER } from '$app/env/private'
 
 interface Day {
   date: string

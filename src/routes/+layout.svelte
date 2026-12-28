@@ -2,11 +2,11 @@
 	import { fade } from 'svelte/transition';
 	import { cubicIn, cubicOut } from 'svelte/easing';
 	import { ModeWatcher } from "mode-watcher";
-	import favicon from "$lib/assets/favicon.svg";
-	import Footer from "$lib/components/footer.svelte";
-    import Header from "$lib/components/header.svelte";
+	import favicon from "#lib/assets/favicon.svg";
+	import Footer from "#lib/components/footer.svelte";
+    import Header from "#lib/components/header.svelte";
 	import "./layout.css";
-    import { PUBLIC_UMAMI, PUBLIC_UMAMI_SCRIPT_URL, PUBLIC_UMAMI_WEBSITE_ID } from '$env/static/public';
+    import { PUBLIC_UMAMI, PUBLIC_UMAMI_SCRIPT_URL, PUBLIC_UMAMI_WEBSITE_ID } from '$app/env/public';
 	
 	let { children, data } = $props();
 	const pathname = $derived(data.pathname)

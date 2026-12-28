@@ -1,6 +1,6 @@
-import { CACHE_DIR } from '$env/static/private'
-import { fetchFromGithub } from '$lib/utils/github'
+import { CACHE_DIR } from '$app/env/private'
 import { mkdir, readFile, stat, writeFile } from 'node:fs/promises'
+import { fetchFromGithub } from '#lib/utils/github'
 import type { PageServerLoad } from './$types'
 
 const cacheFile = () => `${CACHE_DIR}/contributions-${new Date().getFullYear()}.json`

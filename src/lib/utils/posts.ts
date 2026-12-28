@@ -1,4 +1,4 @@
-export interface Post {
+export interface PostMeta {
   title: string
   date: string
   description?: string
@@ -6,14 +6,14 @@ export interface Post {
   slug: string
 }
 
-export const getPosts = (): Post[] => {
+export const getPosts = (): PostMeta[] => {
   const files = import.meta.glob('/src/posts/*.md', { eager: true })
-  const posts: Post[] = []
+  const posts: PostMeta[] = []
 
   for (const [path, file] of Object.entries(files)) {
     const slug = path.split('/').pop()?.replace('.md', '')
     if (file && typeof file === 'object' && 'metadata' in file && slug) {
-      const meta = file.metadata as Omit<Post, 'slug'>
+      const meta = file.metadata as Omit<PostMeta, 'slug'>
       if (meta.published) {
         posts.push({ ...meta, slug })
       }

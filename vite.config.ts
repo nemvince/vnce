@@ -7,6 +7,7 @@ import { highlighter } from './src/lib/utils/highlight.ts'
 
 export default defineConfig({
   plugins: [
+    mdsvex({ extensions: ['.svx', '.md'], highlight: highlighter }),
     tailwindcss(),
     sveltekit({
       // Adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
@@ -17,9 +18,7 @@ export default defineConfig({
         // Force runes mode for the project, except for libraries. Can be removed in svelte 6.
         runes: ({ filename }) =>
           filename.split(/[/\\]/).includes('node_modules') ? undefined : true
-      },
-      extensions: ['.svelte', '.svx', '.md'],
-      preprocess: [mdsvex({ extensions: ['.svx', '.md'], highlight: { highlighter } })]
+      }
     })
   ]
 })

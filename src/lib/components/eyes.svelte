@@ -22,9 +22,7 @@
 <section class="pt-20 flex items-center justify-center intro-eyes select-none cursor-default">
     <pre
         id="eyes"
-        class="text-accent text-xs md:text-base pb-12"
-        class:shimmer
-        class:reversed
+        class="text-accent text-xs md:text-base pb-12 {shimmer ? 'shimmer' : ''} {reversed ? 'reversed' : ''}"
         onpointerenter={playShimmer}
         onpointerdown={playShimmer}
         onanimationend={() => (shimmer = false)}>

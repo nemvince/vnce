@@ -26,10 +26,9 @@
 
 <button
     type="button"
-    class="underline decoration-muted hover:decoration-fg underline-offset-4 transition-colors {cls}"
+    class="underline decoration-muted hover:decoration-fg underline-offset-4 transition-colors {cls} {bounce ? 'animate-bounce' : ''}"
     onclick={copy}
     aria-label="Copy email address"
-    class:animate-bounce={bounce}
 >
     {@render children?.()}
     {#if !children}

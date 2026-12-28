@@ -39,14 +39,14 @@ bun install
 cp .env.example .env    # GITHUB_TOKEN, CACHE_DIR, optional Umami settings
 ```
 
-| Variable | Purpose |
-| --- | --- |
-| `CACHE_DIR` | directory for the cached contribution graph |
-| `GITHUB_USER` | whose contributions to draw |
-| `GITHUB_TOKEN` | token used for the contribution query |
-| `PUBLIC_UMAMI` | `true` enables the Umami script |
-| `PUBLIC_UMAMI_SCRIPT_URL` | Umami script URL |
-| `PUBLIC_UMAMI_WEBSITE_ID` | Umami site id |
+| Variable                  | Purpose                                     |
+| ------------------------- | ------------------------------------------- |
+| `CACHE_DIR`               | directory for the cached contribution graph |
+| `GITHUB_USER`             | whose contributions to draw                 |
+| `GITHUB_TOKEN`            | token used for the contribution query       |
+| `PUBLIC_UMAMI`            | `true` enables the Umami script             |
+| `PUBLIC_UMAMI_SCRIPT_URL` | Umami script URL                            |
+| `PUBLIC_UMAMI_WEBSITE_ID` | Umami site id                               |
 
 ## Usage
 

@@ -3,6 +3,10 @@
   "version": "0.0.1",
   "private": true,
   "type": "module",
+  "imports": {
+    "#lib": "./src/lib",
+    "#lib/*": "./src/lib/*"
+  },
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
@@ -19,22 +23,23 @@
     "mode-watcher": "^1.1.0"
   },
   "devDependencies": {
-    "@sveltejs/adapter-auto": "^7.0.1",
-    "@sveltejs/adapter-node": "^5.5.7",
-    "@sveltejs/kit": "^2.70.3",
-    "@sveltejs/vite-plugin-svelte": "^7.3.0",
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/node": "^26.4.1",
-    "mdsvex": "^0.12.8",
-    "oxfmt": "^0.67.0",
-    "oxlint": "^1.82.0",
-    "phosphor-svelte": "^3.1.0",
-    "shiki": "^4.4.3",
-    "svelte": "^5.57.0",
-    "svelte-check": "^4.7.6",
-    "tailwindcss": "^4.3.3",
-    "typescript": "^6.0.3",
-    "vite": "^8.3.0"
+    "@sveltejs/adapter-auto": "^10.0.0",
+    "@sveltejs/adapter-node": "^6.0.8",
+    "@sveltejs/kit": "^3.7.0",
+    "@sveltejs/ts-content-mapper": "^0.2.2",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/bun": "^1.5.0",
+    "mdsvex": "^1.2.0",
+    "oxfmt": "0.67.0",
+    "oxlint": "1.82.0",
+    "phosphor-svelte": "^3.1.1",
+    "shiki": "^4.8.2",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   },
-  "packageManager": "bun@1.4.2"
+  "packageManager": "bun@1.5.0"
 }
