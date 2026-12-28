@@ -11,12 +11,12 @@ const readCache = async (allowStale = false): Promise<Record<string, number> | u
     if (!allowStale) {
       const cache = await stat(cacheFile())
       if (Date.now() - cache.mtimeMs > MAX_AGE_MS) {
-        return
+        return undefined
       }
     }
     return JSON.parse(await readFile(cacheFile(), 'utf8'))
   } catch {
-    return
+    return undefined
   }
 }
 

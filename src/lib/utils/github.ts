@@ -34,8 +34,8 @@ export const fetchFromGithub = async (): Promise<Record<string, number>> => {
     throw new Error(`GitHub GraphQL ${res.status}`)
   }
 
-  const { weeks } = ((await res.json()) as Response).data.user.contributionsCollection
-    .contributionCalendar
+  const json: Response = await res.json()
+  const { weeks } = json.data.user.contributionsCollection.contributionCalendar
   return Object.fromEntries(
     weeks.flatMap((week) =>
       week.contributionDays.map((day) => [day.date, day.contributionCount] as const)

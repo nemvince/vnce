@@ -1,0 +1,50 @@
+[lint.categories]
+correctness = "error"
+perf = "error"
+style = "error"
+suspicious = "error"
+
+[lint.rules]
+"id-length" = ["error", { exceptions = ["_"] }]
+"new-cap" = ["error", { capIsNewExceptions = ["NOT_FOUND"] }]
+"one-var" = "off"
+"no-ternary" = "off"
+"no-magic-numbers" = "off"
+"sort-imports" = "off"
+"unicorn/no-array-sort" = "off"
+"n/no-sync" = "off"
+"import/no-named-export" = "off"
+"import/prefer-default-export" = "off"
+"import/no-nodejs-modules" = "off"
+
+[[lint.overrides]]
+files = ["apps/web/src/routes/**"]
+rules = { "unicorn/filename-case" = "off" }
+
+[fmt]
+printWidth = 100
+endOfLine = "lf"
+semi = false
+singleQuote = true
+jsxSingleQuote = true
+useTabs = false
+tabWidth = 2
+svelte = false
+insertFinalNewline = true
+sortTailwindcss = true
+sortPackageJson = true
+trailingComma = "none"
+ignorePatterns = ["apps/web/src/route-tree.gen.ts", "packages/db/drizzle/**"]
+
+[fmt.sortImports]
+newlinesBetween = false
+order = "asc"
+groups = [
+  "type-import",
+  ["value-builtin", "value-external"],
+  "type-internal",
+  "value-internal",
+  ["type-parent", "type-sibling", "type-index"],
+  ["value-parent", "value-sibling", "value-index"],
+  "unknown"
+]

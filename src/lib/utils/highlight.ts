@@ -23,7 +23,7 @@ const parseFilename = (metastring?: string): string | undefined => {
   if (!metastring) {
     return undefined
   }
-  const match = metastring.match(FILENAME_RE)
+  const match = FILENAME_RE.exec(metastring)
   const raw = match?.groups?.file ?? match?.groups?.bare
   return raw ? raw.replace(/^"|"$/g, '') : undefined
 }

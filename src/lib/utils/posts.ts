@@ -1,3 +1,14 @@
+const isPostMeta = (value: unknown): value is Omit<PostMeta, 'slug'> =>
+  typeof value === 'object' &&
+  value !== null &&
+  'title' in value &&
+  typeof value.title === 'string' &&
+  'date' in value &&
+  typeof value.date === 'string' &&
+  'published' in value &&
+  typeof value.published === 'boolean' &&
+  (!('description' in value) || typeof value.description === 'string')
+
 export interface PostMeta {
   title: string
   date: string
@@ -12,10 +23,15 @@ export const getPosts = (): PostMeta[] => {
 
   for (const [path, file] of Object.entries(files)) {
     const slug = path.split('/').pop()?.replace('.md', '')
-    if (file && typeof file === 'object' && 'metadata' in file && slug) {
-      const meta = file.metadata as Omit<PostMeta, 'slug'>
-      if (meta.published) {
-        posts.push({ ...meta, slug })
+    if (
+      file &&
+      typeof file === 'object' &&
+      'metadata' in file &&
+      slug &&
+      isPostMeta(file.metadata)
+    ) {
+      if (file.metadata.published) {
+        posts.push({ ...file.metadata, slug })
       }
     }
   }

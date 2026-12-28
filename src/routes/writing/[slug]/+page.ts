@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit'
-import type { PageLoad } from './$types'
 import type { PostMeta } from '#lib/utils/posts'
+import type { PageLoad } from './$types'
 
 // Static import cannot work here: the module path is user-selected at request
 // Time (one .md file per slug). Vite's glob-based dynamic import is the
@@ -9,13 +9,15 @@ import type { PostMeta } from '#lib/utils/posts'
 export const load: PageLoad = async ({ params }) => {
   try {
     const md = await import(`../../../posts/${params.slug}.md`)
-    const post = {
-      content: md.default,
-      meta: md.metadata as PostMeta
+    const meta: PostMeta = md.metadata
+    if (meta.published) {
+      return {
+        content: md.default,
+        meta
+      }
     }
-    if (post.meta.published) {
-      return post
-    }
-  } catch {}
-  error(404, 'post not found')
+  } catch {
+    // Missing or invalid post files fall through to the 404 below.
+  }
+  return error(404, 'post not found')
 }

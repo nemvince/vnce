@@ -1,10 +1,10 @@
+import type { Attachment } from 'svelte/attachments'
+
 const EASE = 'cubic-bezier(0.215, 0.61, 0.355, 1)'
 const DURATION = 450
 const RISE = 12
 // Matches the load intro: the eyes land at 450ms, the content follows at 550ms.
 const LOAD_DELAY = 550
-
-import type { Attachment } from 'svelte/attachments'
 
 const hide = (node: HTMLElement, delay: number) => {
   node.style.transition = `opacity ${DURATION}ms ${EASE}, transform ${DURATION}ms ${EASE}`
@@ -26,7 +26,7 @@ const show = (node: HTMLElement) => {
  */
 export const reveal: Attachment<HTMLElement> = (node) => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    return
+    return undefined
   }
 
   const box = node.getBoundingClientRect()

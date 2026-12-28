@@ -55,8 +55,8 @@ bun run dev      # vite dev
 bun run build    # production build (adapter-node)
 bun run preview  # serve the build
 bun run check    # svelte-check
-bun run lint     # oxlint
-bun run format   # oxfmt
+bun run lint     # bun lint
+bun run format   # bun fmt
 ```
 
 ## Writing a post
